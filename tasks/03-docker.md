@@ -47,3 +47,12 @@ Registry. Артефакт пайплайна — готовый образ.
    - По тегу latest удобно получать самую свежую сборку. По тегу SHA можно понять, какая версия запущена и однозначно привязать ее к коммиту. Примерно всегда по умолчанию удобнее ставить latest. В случае бага в проде можно быстро поменять latest на конкретный SHA в k8s/helm-манифестах.
 3. Что даёт `type=gha` кэш и где он хранится?
    - Он позволяет кешировать артефакты сборки (итоговый образ или слои). Кеш при этом хранится в хранилище GitHub Actions
+
+Отмечу, что успешно спуллить образ у меня не получилось. Он публичный, но не подходит под мою архитектуру (arm63):
+```
+> podman pull ghcr.io/userviktoriuss/cicd-lab-filimonov:latest
+
+Trying to pull ghcr.io/userviktoriuss/cicd-lab-filimonov:latest...
+
+Error: unable to copy from source docker://ghcr.io/userviktoriuss/cicd-lab-filimonov:latest: choosing an image from manifest list docker://ghcr.io/userviktoriuss/cicd-lab-filimonov:latest: no image found in image index for architecture "arm64", variant "v8", OS "linux"
+```
